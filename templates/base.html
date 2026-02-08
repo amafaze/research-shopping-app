@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Research Shopping App{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <h1 class="app-title">Research Shopping App</h1>
+      <nav class="nav">
+        <a href="{{ url_for('page1_participant') }}"
+           class="{% if request.endpoint == 'page1_participant' %}active{% endif %}">Page 1</a>
+        <a href="{{ url_for('page2_context') }}"
+           class="{% if request.endpoint == 'page2_context' %}active{% endif %}">Page 2</a>
+        <a href="{{ url_for('page3_shop') }}"
+           class="{% if request.endpoint == 'page3_shop' %}active{% endif %}">Page 3</a>
+        <a href="{{ url_for('page4_feedback') }}"
+           class="{% if request.endpoint == 'page4_feedback' %}active{% endif %}">Page 4</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

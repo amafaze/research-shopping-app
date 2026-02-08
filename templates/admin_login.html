@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Admin Export Login{% endblock %}
+
+{% block content %}
+<section class="card" style="max-width:520px;">
+  <h2>Admin Export</h2>
+  <p>Enter admin password to download research data as Excel files.</p>
+
+  <form method="POST" action="{{ url_for('admin_login') }}">
+    <label for="password">Admin Password</label>
+    <input type="password" id="password" name="password" required>
+
+    <button type="submit">Login</button>
+  </form>
+</section>
+{% endblock %}

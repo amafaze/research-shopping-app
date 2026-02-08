@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Thank You{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Thank You!</h2>
+  <p>Your responses have been recorded successfully.</p>
+
+  {% if participant_code %}
+    <p><strong>Participant Code:</strong> {{ participant_code }}</p>
+  {% endif %}
+
+  <p>You may now start a new response.</p>
+
+  <a href="{{ url_for('page1_participant') }}">
+    <button type="button">Start New Response</button>
+  </a>
+</section>
+{% endblock %}

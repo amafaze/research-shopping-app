@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Page 4 - Feedback{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Page 4: Feedback</h2>
+  <p>Please rate your experience with this application.</p>
+
+  <form method="POST" action="{{ url_for('page4_feedback') }}">
+    <div class="row">
+      <div>
+        <label for="liking_score">1) How much did you like this application? (1-10) *</label>
+        <input
+          type="number"
+          id="liking_score"
+          name="liking_score"
+          min="1"
+          max="10"
+          required
+          value="{{ request.form.get('liking_score','') }}"
+        >
+      </div>
+      <div>
+        <label for="relevance_score">2) How relevant were the shown products to your context? (1-10) *</label>
+        <input
+          type="number"
+          id="relevance_score"
+          name="relevance_score"
+          min="1"
+          max="10"
+          required
+          value="{{ request.form.get('relevance_score','') }}"
+        >
+      </div>
+    </div>
+
+    <label for="ease_of_use_score">3) How easy was the application to use? (1-10) *</label>
+    <input
+      type="number"
+      id="ease_of_use_score"
+      name="ease_of_use_score"
+      min="1"
+      max="10"
+      required
+      value="{{ request.form.get('ease_of_use_score','') }}"
+    >
+
+    <label for="comments">4) Any additional comments? (optional)</label>
+    <textarea
+      id="comments"
+      name="comments"
+      rows="4"
+      placeholder="Write your feedback..."
+    >{{ request.form.get('comments','') }}</textarea>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Page 2 - Weather & Mood{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Page 2: Current Context</h2>
+  <p>Please provide your current weather and mood information.</p>
+
+  <form method="POST" action="{{ url_for('page2_context') }}">
+    <div class="row">
+      <div>
+        <label for="temperature">Temperature (°C)</label>
+        <input
+          type="number"
+          step="0.1"
+          id="temperature"
+          name="temperature"
+          placeholder="e.g., 28.5"
+          value="{{ request.form.get('temperature','') }}"
+        >
+      </div>
+      <div>
+        <label for="wind_speed">Wind Speed (km/h)</label>
+        <input
+          type="number"
+          step="0.1"
+          id="wind_speed"
+          name="wind_speed"
+          placeholder="e.g., 12.0"
+          value="{{ request.form.get('wind_speed','') }}"
+        >
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="humidity">Humidity (%)</label>
+        <input
+          type="number"
+          step="0.1"
+          id="humidity"
+          name="humidity"
+          placeholder="e.g., 70"
+          value="{{ request.form.get('humidity','') }}"
+        >
+      </div>
+      <div>
+        <label for="weather_condition">Weather Condition *</label>
+        {% set wc = request.form.get('weather_condition','') %}
+        <select id="weather_condition" name="weather_condition" required>
+          <option value="">-- Select --</option>
+          <option value="normal" {% if wc == 'normal' %}selected{% endif %}>Normal</option>
+          <option value="sunny" {% if wc == 'sunny' %}selected{% endif %}>Sunny</option>
+          <option value="cold" {% if wc == 'cold' %}selected{% endif %}>Cold</option>
+          <option value="snow" {% if wc == 'snow' %}selected{% endif %}>Snow</option>
+          <option value="windy" {% if wc == 'windy' %}selected{% endif %}>Windy</option>
+          <option value="raining" {% if wc == 'raining' %}selected{% endif %}>Raining</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="mood">Your Mood Right Now</label>
+    <input
+      type="text"
+      id="mood"
+      name="mood"
+      placeholder="e.g., happy, tired, excited"
+      value="{{ request.form.get('mood','') }}"
+    >
+
+    <button type="submit">Next → Page 3</button>
+  </form>
+</section>
+{% endblock %}

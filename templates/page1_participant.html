@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Page 1 - Participant Info{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Page 1: Participant Information</h2>
+  <p>Please fill in your details to begin.</p>
+
+  <form method="POST" action="{{ url_for('page1_participant') }}">
+    <div class="row">
+      <div>
+        <label for="full_name">Full Name *</label>
+        <input type="text" id="full_name" name="full_name" required value="{{ request.form.get('full_name','') }}">
+      </div>
+      <div>
+        <label for="age">Age *</label>
+        <input type="number" id="age" name="age" min="10" max="100" required value="{{ request.form.get('age','') }}">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required value="{{ request.form.get('email','') }}">
+      </div>
+      <div>
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" name="phone" value="{{ request.form.get('phone','') }}">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender">
+          <option value="">-- Select --</option>
+          <option value="Male" {% if request.form.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+          <option value="Female" {% if request.form.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+          <option value="Non-binary" {% if request.form.get('gender') == 'Non-binary' %}selected{% endif %}>Non-binary</option>
+          <option value="Prefer not to say" {% if request.form.get('gender') == 'Prefer not to say' %}selected{% endif %}>Prefer not to say</option>
+        </select>
+      </div>
+      <div>
+        <label for="ethnicity">Ethnicity</label>
+        <input type="text" id="ethnicity" name="ethnicity" value="{{ request.form.get('ethnicity','') }}">
+      </div>
+    </div>
+
+    <label>
+      <input type="checkbox" name="consent" style="width:auto; margin-right:8px;" {% if request.form.get('consent') == 'on' %}checked{% endif %}>
+      I consent to participate in this research activity. I understand the information I provide will be used only for academic/research analysis, reported in aggregate where possible, and will not be used for commercial or unrelated purposes.*
+    </label>
+
+    <button type="submit">Next → Page 2</button>
+  </form>
+</section>
+{% endblock %}
